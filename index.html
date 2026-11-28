@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Open Tickets</title>
+<style>
+html,body{margin:0;padding:0;height:100%;background:#0a0e13;color:#e8edf3;overflow:hidden;
+  font-family:"Roboto","Helvetica Neue",Arial,sans-serif;cursor:none}
+#app{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;padding:1.3rem 2.2rem 1rem 2.2rem}
+header{display:flex;align-items:center;justify-content:space-between;height:5.2rem}
+.h-l{font-size:2rem;font-weight:700;letter-spacing:.06em;color:#9fb0c3;width:30%}
+.h-c{text-align:center;width:36%}
+.clock{font-size:3rem;font-weight:700;line-height:1}
+.upd{font-size:1.05rem;color:#7d8da1;margin-top:.3rem}
+.h-r{text-align:right;width:34%}
+.cov{font-size:2.4rem;font-weight:700;line-height:1}
+.cov .n{color:#37e07f}
+.cov.none .n{color:#9fb0c3}
+.covl{font-size:1.05rem;color:#7d8da1;margin-top:.3rem}
+.warn{color:#ffb020}
+#grid{display:grid;grid-template-rows:repeat(5,1fr);grid-gap:.8rem 1.1rem;height:41.6rem;margin-top:.4rem}
+#grid.c2{grid-template-columns:1fr 1fr}
+#grid.c1{grid-template-columns:1fr}
+.card{display:flex;align-items:stretch;justify-content:space-between;background:#151c25;border-radius:.7rem;
+  border-left:.5rem solid #3b4655;overflow:hidden;min-width:0}
+.card.good{border-left-color:#22c55e}
+.card.bad{border-left-color:#ef4444}
+.card.push{border-left-color:#d49a1f}
+.card .l{flex:1;min-width:0;padding:.65rem 1rem .6rem 1.1rem;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.pick{font-size:1.75rem;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.odds{font-size:1.15rem;color:#8798ac;margin-left:.7rem}
+.tag{font-size:.85rem;font-weight:700;letter-spacing:.05em;color:#0a0e13;background:#e0b341;border-radius:.3rem;
+  padding:.1rem .45rem;margin-left:.7rem;white-space:nowrap}
+.game{font-size:1.35rem;color:#8798ac;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game .sel{color:#fff;font-weight:700}
+.meta{font-size:1.1rem;color:#7d8da1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .clk{color:#ff7a59;font-weight:700}
+.meta .fin{color:#c3cfdc;font-weight:700}
+.meta .amt{color:#c3cfdc}
+.badge{width:11.2rem;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#384352;color:#e8edf3;text-align:center}
+.good .badge{background:#16a34a;color:#fff}
+.bad .badge{background:#dc2626;color:#fff}
+.push .badge{background:#b7791f;color:#fff}
+.badge .main{font-size:1.45rem;font-weight:800;letter-spacing:.02em;line-height:1.1}
+.badge .sub{font-size:2.1rem;font-weight:800;line-height:1.1;margin-top:.15rem}
+.badge .sub.sm{font-size:1.5rem}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:#ff4d3d;margin-right:.4rem;
+  animation:p 1.4s infinite}
+@keyframes p{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
+footer{position:absolute;left:2.2rem;right:2.2rem;bottom:.7rem;height:1.6rem;display:flex;align-items:center;
+  justify-content:space-between;font-size:1rem;color:#6b7b8f}
+.dots span{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;background:#2a3544;margin-right:.5rem;vertical-align:middle}
+.dots span.on{background:#9fb0c3}
+.leg b{display:inline-block;width:.8rem;height:.8rem;border-radius:.2rem;margin:0 .35rem 0 1rem;vertical-align:middle}
+#msg{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:2.4rem;color:#7d8da1}
+</style></head><body>
+<div id="app">
+ <header>
+  <div class="h-l">OPEN TICKETS</div>
+  <div class="h-c"><div class="clock" id="clock">--:--</div><div class="upd" id="upd">loading&hellip;</div></div>
+  <div class="h-r"><div class="cov none" id="cov"></div><div class="covl" id="covl"></div></div>
+ </header>
+ <div id="grid" class="c2"></div>
+ <div id="msg"></div>
+ <footer>
+  <div class="dots" id="dots"></div>
+  <div id="pg"></div>
+  <div class="leg"><b style="background:#16a34a"></b>covering<b style="background:#dc2626"></b>not covering<b style="background:#384352"></b>pregame<span id="built" style="margin-left:1.2rem"></span></div>
+ </footer>
+</div>
+<script>
+(function(){
+var REFRESH_MS=60000, ROTATE_MS=15000, ROWS=5;
+var TZ='America/New_York';
+var tickets=[], builtAt='', events={}, scoreErr=false, lastOK=null, page=0, rotTimer=null;
+var $=function(id){return document.getElementById(id);};
+
+function fit(){ // 1rem = 1/96 of width on a 16:9 screen (20px at 1080p); works whatever CSS px size Silk reports
+  var w=window.innerWidth||document.documentElement.clientWidth, h=window.innerHeight||document.documentElement.clientHeight;
+  document.documentElement.style.fontSize=Math.min(w/96,h/54)+'px';
+}
+window.onresize=function(){fit();render();}; fit();
+
+function fmtT(d,withSec){
+  try{return new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',second:withSec?'2-digit':undefined}).format(d);}
+  catch(e){return d.toLocaleTimeString();}
+}
+function etDay(d){try{return new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d);}catch(e){return '';}}
+function etWd(d){try{return new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short'}).format(d);}catch(e){return '';}}
+function tick(){ $('clock').textContent=fmtT(new Date(),false)+' ET'; }
+setInterval(tick,5000); tick();
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function money(x){if(x==null)return '?';return '$'+(Math.abs(x-Math.round(x))<0.005?Math.round(x):x.toFixed(2));}
+function sgn(n){var a=Math.abs(n);var t=(a%1===0)?String(a):a.toFixed(1);return (n>0?'+':(n<0?'\u2212':''))+t;}
+function odds(o){var n=parseInt(o,10);if(isNaN(n))return '';return n>0?'+'+n:'\u2212'+Math.abs(n);}
+
+var ALIAS={ulm:['ulmonroe'],umass:['massachusetts'],uconn:['connecticut'],fiu:['floridainternational'],
+  utsa:['texassanantonio'],unlv:['unlv'],ucf:['ucf'],uab:['uab'],miamioh:['miamioh','miamiohio'],
+  appstate:['appalachianstate'],sanjosestate:['sanjosest','sanjosestate'],hawaii:['hawaii']};
+function candNames(t){
+  var a=[t.location,t.shortDisplayName,t.displayName,t.name,t.abbreviation,t.nickname];
+  var out=[];for(var i=0;i<a.length;i++){if(a[i])out.push(norm(a[i]));}
+  return out;
+}
+function teamIs(comp,name){
+  var n=norm(name); if(!n)return false;
+  var c=candNames(comp.team), al=ALIAS[n]||[];
+  for(var i=0;i<c.length;i++){
+    if(c[i]===n)return true;
+    for(var j=0;j<al.length;j++)if(c[i]===al[j])return true;
+  }
+  return false;
+}
+function findGame(t){
+  var evs=events[t.sport]||[];
+  var best=null;
+  for(var i=0;i<evs.length;i++){
+    var cs=evs[i].competitions&&evs[i].competitions[0]&&evs[i].competitions[0].competitors; if(!cs||cs.length<2)continue;
+    var a=cs[0],b=cs[1];
+    var ok=(teamIs(a,t.away)&&teamIs(b,t.home))||(teamIs(b,t.away)&&teamIs(a,t.home));
+    if(ok){ if(!best||(t.date&&etDay(new Date(evs[i].date)).replace(/-/g,'')===t.date))best=evs[i]; }
+  }
+  return best;
+}
+function info(t){
+  var g=findGame(t);
+  var r={t:t,g:g,state:'none',cls:'none',main:'NO SCORE DATA',sub:'',clock:'',away:t.away,home:t.home,sa:null,sh:null,sel:null,kick:t.kickoff_label+' ET',order:0};
+  r.ko=t.kickoff_iso?new Date(t.kickoff_iso).getTime():0;
+  if(!g){r.state='pre';r.cls='pre';r.main='PREGAME';r.sub=t.kickoff_label+' ET'; r.subsm=true; r.main='PREGAME'; r.nodata=true; return r;}
+  var cs=g.competitions[0].competitors, A,H,i;
+  for(i=0;i<cs.length;i++){if(cs[i].homeAway==='away')A=cs[i];else H=cs[i];}
+  r.away=A.team.shortDisplayName||A.team.displayName; r.home=H.team.shortDisplayName||H.team.displayName;
+  var st=g.status||{}, ty=st.type||{}; r.state=ty.state||'pre';
+  if(r.state!=='pre'){r.sa=parseInt(A.score,10)||0; r.sh=parseInt(H.score,10)||0;}
+  var kd=new Date(g.date); r.ko=kd.getTime();
+  var kt=fmtT(kd,false)+' ET'; if(etDay(kd)!==etDay(new Date()))kt=etWd(kd)+' '+kt; r.kick=kt;
+  if(r.state==='in'){
+    if(ty.name==='STATUS_HALFTIME')r.clock='HALFTIME';
+    else if(ty.name==='STATUS_END_PERIOD')r.clock='END Q'+st.period;
+    else {var p=st.period; r.clock=(p>4?(p===5?'OT':(p-4)+'OT'):'Q'+p)+' '+(st.displayClock||'');}
+    if(ty.name==='STATUS_DELAYED'||ty.name==='STATUS_RAIN_DELAY'||ty.name==='STATUS_SUSPENDED')r.clock=ty.description||'DELAYED';
+  } else if(r.state==='post'){ r.clock=(ty.shortDetail&&ty.shortDetail!=='Final')?String(ty.shortDetail).toUpperCase():'FINAL'; }
+  if(r.state==='pre'){r.cls='pre';r.main='PREGAME';r.sub=kt;r.subsm=true;return r;}
+  // pick side / margin
+  var diff,lbl;
+  var mySide=null,opp=null;
+  if(t.market==='spread'||t.market==='ml'){
+    var isA=teamIs(A,t.side), isH=teamIs(H,t.side);
+    if(!isA&&!isH){r.main='LIVE';r.cls='none';r.sub='';return r;}
+    mySide=isA?'a':'h'; r.sel=mySide;
+    var me=isA?r.sa:r.sh, op=isA?r.sh:r.sa;
+    diff=me-op+(t.market==='spread'?t.line:0);
+  } else if(t.market==='total'){
+    var tot=r.sa+r.sh; diff=(t.side==='over')?tot-t.line:t.line-tot;
+    r.totalTxt='Total '+tot+' vs '+t.line;
+  } else { r.cls='none'; r.main=(r.state==='post')?'FINAL':'LIVE'; r.sub=''; return r; }
+  var fin=r.state==='post';
+  r.diff=diff;
+  if(diff>0)r.cls='good'; else if(diff<0)r.cls='bad'; else r.cls='push';
+  if(t.market==='ml'){
+    if(fin){r.main=diff>0?'WON':(diff<0?'LOST':'PUSH');}
+    else r.main=diff>0?'WINNING':(diff<0?'LOSING':'TIED');
+  } else {
+    if(fin){r.main=diff>0?'COVERED':(diff<0?'MISSED':'PUSH');}
+    else r.main=diff>0?'COVERING':(diff<0?'NOT COVERING':'PUSHING');
+  }
+  r.sub=diff===0?'0':sgn(diff);
+  return r;
+}
+
+function card(r){
+  var t=r.t, h='';
+  var tags=''; for(var i=0;i<(t.tags||[]).length;i++)tags+='<span class="tag">'+esc(t.tags[i])+'</span>';
+  var pick=t.pick;
+  if(t.market==='total'){pick=(t.side==='over'?'Over ':'Under ')+t.line;}
+  var gameL;
+  if(r.sa==null) gameL=esc(r.away)+' @ '+esc(r.home);
+  else {
+    var a=esc(r.away)+' '+r.sa, b=esc(r.home)+' '+r.sh;
+    if(r.sel==='a')a='<span class="sel">'+a+'</span>'; if(r.sel==='h')b='<span class="sel">'+b+'</span>';
+    gameL=a+' &nbsp;@&nbsp; '+b;
+  }
+  var meta='';
+  if(r.state==='in')meta='<span class="clk"><i class="dot"></i>'+esc(r.clock)+'</span> &middot; ';
+  else if(r.state==='post')meta='<span class="fin">'+esc(r.clock)+'</span> &middot; ';
+  else meta='<span class="amt">'+esc(r.kick)+'</span> &middot; ';
+  if(r.totalTxt)meta+=esc(r.totalTxt)+' &middot; ';
+  meta+=esc(t.book)+' &middot; stake <span class="amt">'+money(t.stake)+'</span> &middot; pays <span class="amt">'+money(t.to_pay)+'</span>';
+  var sub=r.sub?'<div class="sub'+(r.subsm?' sm':'')+'">'+esc(r.sub)+'</div>':'';
+  return '<div class="card '+(r.cls==='pre'||r.cls==='none'?'':r.cls)+'"><div class="l"><div class="top"><span class="pick">'+esc(pick)+'</span><span class="odds">'+odds(t.odds)+'</span>'+tags+
+    '</div><div class="game">'+gameL+'</div><div class="meta">'+meta+'</div></div><div class="badge"><div class="main">'+esc(r.main)+'</div>'+sub+'</div></div>';
+}
+
+function render(){
+  var rs=[],i; for(i=0;i<tickets.length;i++)rs.push(info(tickets[i]));
+  var rank={in:0,pre:1,none:1,post:2};
+  rs.sort(function(a,b){var d=rank[a.state]-rank[b.state];if(d)return d;if(a.ko!==b.ko)return a.ko-b.ko;return a.t.id-b.t.id;});
+  var live=0,cov=0,fin=0,pre=0;
+  for(i=0;i<rs.length;i++){var r=rs[i];
+    if(r.state==='in'&&r.cls!=='none'){live++;if(r.cls==='good')cov++;}
+    else if(r.state==='post')fin++; else pre++;}
+  $('cov').className='cov'+(live?'':' none');
+  $('cov').innerHTML=live?('<span class="n">'+cov+'</span> of '+live+' covering'):'No live games';
+  $('covl').textContent=live?'live tickets':(pre+' pregame \u00b7 '+fin+' final');
+  if(live)$('covl').textContent='live tickets \u00b7 '+pre+' pregame \u00b7 '+fin+' final';
+  var n=rs.length, cols=n<=ROWS?1:2, per=cols*ROWS, pages=Math.max(1,Math.ceil(n/per)), chunk=Math.ceil(n/pages);
+  if(cols===1)chunk=n;
+  if(page>=pages)page=0;
+  var slice=rs.slice(page*chunk,(page+1)*chunk), html='';
+  for(i=0;i<slice.length;i++)html+=card(slice[i]);
+  var g=$('grid'); g.className='c'+cols; g.innerHTML=html;
+  $('msg').textContent=n?'':(tickets===null?'Loading\u2026':'No open tickets');
+  var d='';for(i=0;i<pages;i++)d+='<span class="'+(i===page?'on':'')+'"></span>';
+  $('dots').innerHTML=pages>1?d:'';
+  $('pg').textContent=pages>1?('Page '+(page+1)+' of '+pages+'  \u2022  \u25C0 \u25B6 to change'):'';
+  $('built').textContent=builtAt?('tickets: '+builtAt):'';
+  render.pages=pages;
+}
+
+function getJSON(url,cb){
+  var x=new XMLHttpRequest(); x.open('GET',url,true); x.timeout=15000;
+  x.onload=function(){ if(x.status>=200&&x.status<300){try{cb(null,JSON.parse(x.responseText));}catch(e){cb(e);}} else cb(new Error(x.status)); };
+  x.onerror=x.ontimeout=function(){cb(new Error('net'));};
+  x.send();
+}
+var ESPN='https://site.api.espn.com/apis/site/v2/sports/football/';
+function loadScores(done){
+  var need={},k,i;
+  for(i=0;i<tickets.length;i++){var t=tickets[i]; if(t.date)need[t.sport+'|'+t.date]=1;}
+  var keys=[];for(k in need)keys.push(k);
+  var pending=keys.length, fresh={cfb:[],nfl:[]}, got={cfb:false,nfl:false}, bad=false;
+  if(!pending){done();return;}
+  keys.forEach(function(key){
+    var p=key.split('|'), url=p[0]==='cfb'?ESPN+'college-football/scoreboard?dates='+p[1]+'&groups=80&limit=300':ESPN+'nfl/scoreboard?dates='+p[1]+'&limit=100';
+    getJSON(url,function(err,j){
+      if(err||!j||!j.events)bad=true; else {got[p[0]]=true; fresh[p[0]]=fresh[p[0]].concat(j.events);}
+      if(--pending===0){
+        if(got.cfb||got.nfl){events={cfb:got.cfb?fresh.cfb:(events.cfb||[]),nfl:got.nfl?fresh.nfl:(events.nfl||[])};}
+        scoreErr=bad; if(!bad||got.cfb||got.nfl)lastOK=new Date();
+        done();
+      }
+    });
+  });
+}
+function status(){
+  $('upd').innerHTML=lastOK?('Scores updated '+fmtT(lastOK,true)+' ET'+(scoreErr?' <span class="warn">\u2022 some scores stale</span>':'')):
+    (scoreErr?'<span class="warn">Scores unavailable</span>':'loading\u2026');
+}
+function refresh(){
+  getJSON('tickets.json?t='+(new Date().getTime()),function(err,j){
+    if(!err&&j&&j.tickets){tickets=j.tickets;builtAt=j.built_et||'';}
+    loadScores(function(){render();status();});
+  });
+}
+function rotate(){
+  clearInterval(rotTimer);
+  rotTimer=setInterval(function(){ if(/hold/.test(location.search))return; if(render.pages>1){page=(page+1)%render.pages;render();} },ROTATE_MS);
+}
+document.onkeydown=function(e){
+  var k=e.keyCode;
+  if(k===39||k===40||k===34){page=(page+1)%(render.pages||1);render();rotate();}
+  else if(k===37||k===38||k===33){page=(page-1+(render.pages||1))%(render.pages||1);render();rotate();}
+  else if(k===13||k===82){refresh();}
+};
+var qs=location.search; if(/[?&]p=(\d+)/.test(qs))page=parseInt(RegExp.$1,10)-1;
+tickets=[];
+refresh(); setInterval(refresh,REFRESH_MS); rotate();
+})();
+</script></body></html>
