@@ -1,5 +1,5 @@
 {
- "built_et": "Mon Nov 30 9:42 AM ET",
+ "built_et": "Mon Nov 30 9:43 AM ET",
  "tickets": [
   {
    "sport": "cbb",
@@ -38,6 +38,26 @@
    "kickoff_iso": "2026-11-30T20:00:00-05:00",
    "kickoff_label": "Mon 8:00 PM",
    "id": 1
+  },
+  {
+   "sport": "cbb",
+   "away": "Western Illinois",
+   "home": "Houston Christian",
+   "market": "spread",
+   "side": "Western Illinois",
+   "line": 13.5,
+   "pick": "Western Illinois +13.5",
+   "tags": [
+    "FANCASH"
+   ],
+   "book": "Fanatics",
+   "odds": "-110",
+   "stake": 51.2,
+   "to_pay": 46.55,
+   "date": "20261130",
+   "kickoff_iso": "2026-11-30T20:00:00-05:00",
+   "kickoff_label": "Mon 8:00 PM",
+   "id": 2
   }
  ]
 }
