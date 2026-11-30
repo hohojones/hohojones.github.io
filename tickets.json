@@ -1,25 +1,4 @@
 {
- "built_et": "Sun Nov 29 6:22 PM ET",
- "tickets": [
-  {
-   "sport": "nfl",
-   "away": "Seahawks",
-   "home": "49ers",
-   "market": "total",
-   "side": "under",
-   "line": 41.5,
-   "pick": "Under 41.5",
-   "tags": [
-    "FANCASH"
-   ],
-   "book": "Fanatics",
-   "odds": "-115",
-   "stake": 50.1,
-   "to_pay": 43.57,
-   "date": "20261129",
-   "kickoff_iso": "2026-11-29T16:25:00-05:00",
-   "kickoff_label": "Sun 4:25 PM",
-   "id": 0
-  }
- ]
+ "built_et": "Sun Nov 29 7:41 PM ET",
+ "tickets": []
 }
