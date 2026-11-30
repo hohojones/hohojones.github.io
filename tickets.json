@@ -1,4 +1,25 @@
 {
- "built_et": "Sun Nov 29 7:41 PM ET",
- "tickets": []
+ "built_et": "Mon Nov 30 9:33 AM ET",
+ "tickets": [
+  {
+   "sport": "cbb",
+   "away": "Chicago State",
+   "home": "Evansville",
+   "market": "spread",
+   "side": "Chicago State",
+   "line": 8.5,
+   "pick": "Chicago State +8.5",
+   "tags": [
+    "NO SWEAT"
+   ],
+   "book": "FanDuel",
+   "odds": "-114",
+   "stake": 20.0,
+   "to_pay": 37.54,
+   "date": "20261130",
+   "kickoff_iso": "2026-11-30T20:00:00-05:00",
+   "kickoff_label": "Mon 8:00 PM",
+   "id": 0
+  }
+ ]
 }

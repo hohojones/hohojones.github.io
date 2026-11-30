@@ -100,7 +100,7 @@ function odds(o){var n=parseInt(o,10);if(isNaN(n))return '';return n>0?'+'+n:'\u
 
 var ALIAS={ulm:['ulmonroe'],umass:['massachusetts'],uconn:['connecticut'],fiu:['floridainternational'],
   utsa:['texassanantonio'],unlv:['unlv'],ucf:['ucf'],uab:['uab'],miamioh:['miamioh','miamiohio'],
-  appstate:['appalachianstate'],sanjosestate:['sanjosest','sanjosestate'],hawaii:['hawaii']};
+  appstate:['appalachianstate'],sanjosestate:['sanjosest','sanjosestate'],hawaii:['hawaii'],chicagostate:['chicagost','chicagostate']};
 function candNames(t){
   var a=[t.location,t.shortDisplayName,t.displayName,t.name,t.abbreviation,t.nickname];
   var out=[];for(var i=0;i<a.length;i++){if(a[i])out.push(norm(a[i]));}
@@ -139,9 +139,10 @@ function info(t){
   var kd=new Date(g.date); r.ko=kd.getTime();
   var kt=fmtT(kd,false)+' ET'; if(etDay(kd)!==etDay(new Date()))kt=etWd(kd)+' '+kt; r.kick=kt;
   if(r.state==='in'){
+    var p=st.period, cbb=t.sport==='cbb';
     if(ty.name==='STATUS_HALFTIME')r.clock='HALFTIME';
-    else if(ty.name==='STATUS_END_PERIOD')r.clock='END Q'+st.period;
-    else {var p=st.period; r.clock=(p>4?(p===5?'OT':(p-4)+'OT'):'Q'+p)+' '+(st.displayClock||'');}
+    else if(ty.name==='STATUS_END_PERIOD')r.clock=cbb?(p>=3?'END OT':'END H'+p):('END Q'+p);
+    else r.clock=(cbb?(p>=3?(p===3?'OT':(p-2)+'OT'):'H'+p):(p>4?(p===5?'OT':(p-4)+'OT'):'Q'+p))+' '+(st.displayClock||'');
     if(ty.name==='STATUS_DELAYED'||ty.name==='STATUS_RAIN_DELAY'||ty.name==='STATUS_SUSPENDED')r.clock=ty.description||'DELAYED';
   } else if(r.state==='post'){ r.clock=(ty.shortDetail&&ty.shortDetail!=='Final')?String(ty.shortDetail).toUpperCase():'FINAL'; }
   if(r.state==='pre'){r.cls='pre';r.main='PREGAME';r.sub=kt;r.subsm=true;return r;}
@@ -227,20 +228,30 @@ function getJSON(url,cb){
   x.onerror=x.ontimeout=function(){cb(new Error('net'));};
   x.send();
 }
-var ESPN='https://site.api.espn.com/apis/site/v2/sports/football/';
+var ESPN_FOOT='https://site.api.espn.com/apis/site/v2/sports/football/';
+var ESPN_CBB='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard';
+function scoreUrl(sport, date){
+  if(sport==='cfb') return ESPN_FOOT+'college-football/scoreboard?dates='+date+'&groups=80&limit=300';
+  if(sport==='nfl') return ESPN_FOOT+'nfl/scoreboard?dates='+date+'&limit=100';
+  if(sport==='cbb') return ESPN_CBB+'?dates='+date+'&groups=50&limit=400';
+  return '';
+}
 function loadScores(done){
   var need={},k,i;
   for(i=0;i<tickets.length;i++){var t=tickets[i]; if(t.date)need[t.sport+'|'+t.date]=1;}
   var keys=[];for(k in need)keys.push(k);
-  var pending=keys.length, fresh={cfb:[],nfl:[]}, got={cfb:false,nfl:false}, bad=false;
+  var pending=keys.length, fresh={cfb:[],nfl:[],cbb:[]}, got={cfb:false,nfl:false,cbb:false}, bad=false;
   if(!pending){done();return;}
   keys.forEach(function(key){
-    var p=key.split('|'), url=p[0]==='cfb'?ESPN+'college-football/scoreboard?dates='+p[1]+'&groups=80&limit=300':ESPN+'nfl/scoreboard?dates='+p[1]+'&limit=100';
+    var p=key.split('|'), url=scoreUrl(p[0], p[1]);
+    if(!url){ if(--pending===0)done(); return; }
     getJSON(url,function(err,j){
-      if(err||!j||!j.events)bad=true; else {got[p[0]]=true; fresh[p[0]]=fresh[p[0]].concat(j.events);}
+      if(err||!j||!j.events)bad=true; else {got[p[0]]=true; fresh[p[0]]=(fresh[p[0]]||[]).concat(j.events);}
       if(--pending===0){
-        if(got.cfb||got.nfl){events={cfb:got.cfb?fresh.cfb:(events.cfb||[]),nfl:got.nfl?fresh.nfl:(events.nfl||[])};}
-        scoreErr=bad; if(!bad||got.cfb||got.nfl)lastOK=new Date();
+        if(got.cfb||got.nfl||got.cbb){
+          events={cfb:got.cfb?fresh.cfb:(events.cfb||[]),nfl:got.nfl?fresh.nfl:(events.nfl||[]),cbb:got.cbb?fresh.cbb:(events.cbb||[])};
+        }
+        scoreErr=bad; if(!bad||got.cfb||got.nfl||got.cbb)lastOK=new Date();
         done();
       }
     });
