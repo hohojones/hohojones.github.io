@@ -1,4 +1,25 @@
 {
- "built_et": "Mon Nov 30 10:22 PM ET",
- "tickets": []
+ "built_et": "Tue Dec 1 8:25 AM ET",
+ "tickets": [
+  {
+   "sport": "cbb",
+   "away": "Pittsburgh",
+   "home": "Missouri",
+   "market": "ml",
+   "side": "Pittsburgh",
+   "line": 0.0,
+   "pick": "Pittsburgh ML",
+   "tags": [
+    "BONUS BET"
+   ],
+   "book": "DraftKings",
+   "odds": "+260",
+   "stake": 25.0,
+   "to_pay": 65.0,
+   "date": "20261201",
+   "kickoff_iso": "2026-12-01T19:00:00-05:00",
+   "kickoff_label": "Tue 7:00 PM",
+   "id": 0
+  }
+ ]
 }
