@@ -1,5 +1,5 @@
 {
- "built_et": "Tue Dec 1 8:27 AM ET",
+ "built_et": "Tue Dec 1 10:11 AM ET",
  "tickets": [
   {
    "sport": "cbb",
@@ -40,6 +40,60 @@
    "kickoff_iso": "2026-12-01T21:00:00-05:00",
    "kickoff_label": "Tue 9:00 PM",
    "id": 1
+  },
+  {
+   "sport": "cbb",
+   "away": "Auburn",
+   "home": "Clemson",
+   "market": "spread",
+   "side": "Clemson",
+   "line": 3.5,
+   "pick": "Clemson +3.5",
+   "tags": [],
+   "book": "FanDuel",
+   "odds": "-110",
+   "stake": 2.0,
+   "to_pay": 3.82,
+   "date": "20261201",
+   "kickoff_iso": "2026-12-01T19:00:00-05:00",
+   "kickoff_label": "Tue 7:00 PM",
+   "id": 2
+  },
+  {
+   "sport": "cbb",
+   "away": "Wake Forest",
+   "home": "LSU",
+   "market": "spread",
+   "side": "Wake Forest",
+   "line": 10.5,
+   "pick": "Wake Forest +10.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-115",
+   "stake": 2.0,
+   "to_pay": 3.73,
+   "date": "20261201",
+   "kickoff_iso": "2026-12-01T21:00:00-05:00",
+   "kickoff_label": "Tue 9:00 PM",
+   "id": 3
+  },
+  {
+   "sport": "cbb",
+   "away": "Drexel",
+   "home": "Old Dominion",
+   "market": "spread",
+   "side": "Old Dominion",
+   "line": -5.5,
+   "pick": "Old Dominion -5.5",
+   "tags": [],
+   "book": "BetMGM",
+   "odds": "-110",
+   "stake": 2.0,
+   "to_pay": 3.82,
+   "date": "20261201",
+   "kickoff_iso": "2026-12-01T19:00:00-05:00",
+   "kickoff_label": "Tue 7:00 PM",
+   "id": 4
   }
  ]
 }
