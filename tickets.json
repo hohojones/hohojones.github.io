@@ -1,5 +1,5 @@
 {
- "built_et": "Tue Dec 1 8:25 AM ET",
+ "built_et": "Tue Dec 1 8:27 AM ET",
  "tickets": [
   {
    "sport": "cbb",
@@ -20,6 +20,26 @@
    "kickoff_iso": "2026-12-01T19:00:00-05:00",
    "kickoff_label": "Tue 7:00 PM",
    "id": 0
+  },
+  {
+   "sport": "cbb",
+   "away": "UTEP",
+   "home": "Colorado",
+   "market": "ml",
+   "side": "UTEP",
+   "line": 0.0,
+   "pick": "UTEP ML",
+   "tags": [
+    "BONUS BET"
+   ],
+   "book": "BetMGM",
+   "odds": "+275",
+   "stake": 2.0,
+   "to_pay": 5.5,
+   "date": "20261201",
+   "kickoff_iso": "2026-12-01T21:00:00-05:00",
+   "kickoff_label": "Tue 9:00 PM",
+   "id": 1
   }
  ]
 }
