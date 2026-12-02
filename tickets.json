@@ -1,5 +1,5 @@
 {
- "built_et": "Wed Dec 2 8:01 AM ET",
+ "built_et": "Wed Dec 2 8:04 AM ET",
  "tickets": [
   {
    "sport": "cbb",
@@ -13,9 +13,9 @@
     "BONUS BET"
    ],
    "book": "BetMGM",
-   "odds": "+220",
+   "odds": "+200",
    "stake": 2.0,
-   "to_pay": 6.4,
+   "to_pay": 4.0,
    "date": "20261202",
    "kickoff_iso": "2026-12-02T19:15:00-05:00",
    "kickoff_label": "Wed 7:15 PM",
