@@ -1,5 +1,5 @@
 {
- "built_et": "Wed Dec 2 8:04 AM ET",
+ "built_et": "Wed Dec 2 3:04 PM ET",
  "tickets": [
   {
    "sport": "cbb",
@@ -74,24 +74,6 @@
    "kickoff_iso": "2026-12-02T19:00:00-05:00",
    "kickoff_label": "Wed 7:00 PM",
    "id": 3
-  },
-  {
-   "sport": "cbb",
-   "away": "UMBC",
-   "home": "Army",
-   "market": "spread",
-   "side": "UMBC",
-   "line": 2.5,
-   "pick": "UMBC +2.5",
-   "tags": [],
-   "book": "DraftKings",
-   "odds": "-110",
-   "stake": 2.0,
-   "to_pay": 3.81,
-   "date": "20261202",
-   "kickoff_iso": "2026-12-02T11:00:00-05:00",
-   "kickoff_label": "Wed 11:00 AM",
-   "id": 4
   }
  ]
 }
