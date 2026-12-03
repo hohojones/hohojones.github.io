@@ -1,5 +1,5 @@
 {
- "built_et": "Wed Dec 2 3:51 PM ET",
+ "built_et": "Wed Dec 2 8:30 PM ET",
  "tickets": [
   {
    "sport": "cbb",
@@ -77,24 +77,6 @@
   },
   {
    "sport": "cbb",
-   "away": "UMass Lowell",
-   "home": "Georgetown",
-   "market": "spread",
-   "side": "UMass Lowell",
-   "line": 20.5,
-   "pick": "UMass Lowell +20.5",
-   "tags": [],
-   "book": "FanDuel",
-   "odds": "-114",
-   "stake": 2.0,
-   "to_pay": 3.75,
-   "date": "20261202",
-   "kickoff_iso": "2026-12-02T18:30:00-05:00",
-   "kickoff_label": "Wed 6:30 PM",
-   "id": 4
-  },
-  {
-   "sport": "cbb",
    "away": "Detroit Mercy",
    "home": "Purdue Fort Wayne",
    "market": "spread",
@@ -109,7 +91,7 @@
    "date": "20261202",
    "kickoff_iso": "2026-12-02T19:00:00-05:00",
    "kickoff_label": "Wed 7:00 PM",
-   "id": 5
+   "id": 4
   },
   {
    "sport": "cbb",
@@ -127,7 +109,7 @@
    "date": "20261202",
    "kickoff_iso": "2026-12-02T19:45:00-05:00",
    "kickoff_label": "Wed 7:45 PM",
-   "id": 6
+   "id": 5
   }
  ]
 }
