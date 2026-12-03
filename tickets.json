@@ -1,26 +1,6 @@
 {
- "built_et": "Wed Dec 2 9:08 PM ET",
+ "built_et": "Wed Dec 2 9:31 PM ET",
  "tickets": [
-  {
-   "sport": "cbb",
-   "away": "Vanderbilt",
-   "home": "Notre Dame",
-   "market": "ml",
-   "side": "Notre Dame",
-   "line": 0.0,
-   "pick": "Notre Dame ML",
-   "tags": [
-    "BONUS BET"
-   ],
-   "book": "BetMGM",
-   "odds": "+200",
-   "stake": 2.0,
-   "to_pay": 4.0,
-   "date": "20261202",
-   "kickoff_iso": "2026-12-02T19:15:00-05:00",
-   "kickoff_label": "Wed 7:15 PM",
-   "id": 0
-  },
   {
    "sport": "cbb",
    "away": "California",
@@ -37,25 +17,7 @@
    "date": "20261202",
    "kickoff_iso": "2026-12-02T21:00:00-05:00",
    "kickoff_label": "Wed 9:00 PM",
-   "id": 1
-  },
-  {
-   "sport": "cbb",
-   "away": "Campbell",
-   "home": "Longwood",
-   "market": "spread",
-   "side": "Longwood",
-   "line": 1.5,
-   "pick": "Longwood +1.5",
-   "tags": [],
-   "book": "BetMGM",
-   "odds": "-115",
-   "stake": 2.0,
-   "to_pay": 3.74,
-   "date": "20261202",
-   "kickoff_iso": "2026-12-02T19:00:00-05:00",
-   "kickoff_label": "Wed 7:00 PM",
-   "id": 2
+   "id": 0
   },
   {
    "sport": "cbb",
@@ -73,7 +35,7 @@
    "date": "20261202",
    "kickoff_iso": "2026-12-02T19:45:00-05:00",
    "kickoff_label": "Wed 7:45 PM",
-   "id": 3
+   "id": 1
   }
  ]
 }
