@@ -1,5 +1,5 @@
 {
- "built_et": "Wed Dec 2 9:31 PM ET",
+ "built_et": "Wed Dec 2 9:45 PM ET",
  "tickets": [
   {
    "sport": "cbb",
@@ -18,24 +18,6 @@
    "kickoff_iso": "2026-12-02T21:00:00-05:00",
    "kickoff_label": "Wed 9:00 PM",
    "id": 0
-  },
-  {
-   "sport": "cbb",
-   "away": "Bellarmine",
-   "home": "Morehead State",
-   "market": "spread",
-   "side": "Morehead State",
-   "line": 1.5,
-   "pick": "Morehead State +1.5",
-   "tags": [],
-   "book": "FanDuel",
-   "odds": "-110",
-   "stake": 2.0,
-   "to_pay": 3.82,
-   "date": "20261202",
-   "kickoff_iso": "2026-12-02T19:45:00-05:00",
-   "kickoff_label": "Wed 7:45 PM",
-   "id": 1
   }
  ]
 }
