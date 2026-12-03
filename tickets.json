@@ -1,5 +1,5 @@
 {
- "built_et": "Wed Dec 2 8:30 PM ET",
+ "built_et": "Wed Dec 2 9:08 PM ET",
  "tickets": [
   {
    "sport": "cbb",
@@ -59,42 +59,6 @@
   },
   {
    "sport": "cbb",
-   "away": "Toledo",
-   "home": "Ohio",
-   "market": "spread",
-   "side": "Toledo",
-   "line": 3.5,
-   "pick": "Toledo +3.5",
-   "tags": [],
-   "book": "FanDuel",
-   "odds": "-110",
-   "stake": 2.0,
-   "to_pay": 3.82,
-   "date": "20261202",
-   "kickoff_iso": "2026-12-02T19:00:00-05:00",
-   "kickoff_label": "Wed 7:00 PM",
-   "id": 3
-  },
-  {
-   "sport": "cbb",
-   "away": "Detroit Mercy",
-   "home": "Purdue Fort Wayne",
-   "market": "spread",
-   "side": "Detroit Mercy",
-   "line": 12.5,
-   "pick": "Detroit Mercy +12.5",
-   "tags": [],
-   "book": "BetMGM",
-   "odds": "-115",
-   "stake": 2.0,
-   "to_pay": 3.74,
-   "date": "20261202",
-   "kickoff_iso": "2026-12-02T19:00:00-05:00",
-   "kickoff_label": "Wed 7:00 PM",
-   "id": 4
-  },
-  {
-   "sport": "cbb",
    "away": "Bellarmine",
    "home": "Morehead State",
    "market": "spread",
@@ -109,7 +73,7 @@
    "date": "20261202",
    "kickoff_iso": "2026-12-02T19:45:00-05:00",
    "kickoff_label": "Wed 7:45 PM",
-   "id": 5
+   "id": 3
   }
  ]
 }
