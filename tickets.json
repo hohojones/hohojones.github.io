@@ -1,23 +1,4 @@
 {
- "built_et": "Wed Dec 2 9:45 PM ET",
- "tickets": [
-  {
-   "sport": "cbb",
-   "away": "California",
-   "home": "Utah",
-   "market": "spread",
-   "side": "California",
-   "line": 1.5,
-   "pick": "California +1.5",
-   "tags": [],
-   "book": "FanDuel",
-   "odds": "-114",
-   "stake": 2.0,
-   "to_pay": 3.75,
-   "date": "20261202",
-   "kickoff_iso": "2026-12-02T21:00:00-05:00",
-   "kickoff_label": "Wed 9:00 PM",
-   "id": 0
-  }
- ]
+ "built_et": "Wed Dec 2 11:18 PM ET",
+ "tickets": []
 }
