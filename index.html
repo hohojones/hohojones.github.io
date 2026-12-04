@@ -92,7 +92,7 @@ function etWd(d){try{return new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday
 function tick(){ $('clock').textContent=fmtT(new Date(),false)+' ET'; }
 setInterval(tick,5000); tick();
 
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&','<':'<','>':'>','"':'"'}[c];});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&'+'amp;','<':'&'+'lt;','>':'&'+'gt;','"':'&'+'quot;'}[c];});}
 function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
 function money(x){if(x==null)return '?';return '$'+(Math.abs(x-Math.round(x))<0.005?Math.round(x):x.toFixed(2));}
 function sgn(n){var a=Math.abs(n);var t=(a%1===0)?String(a):a.toFixed(1);return (n>0?'+':(n<0?'\u2212':''))+t;}
