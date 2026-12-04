@@ -92,7 +92,7 @@ function etWd(d){try{return new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday
 function tick(){ $('clock').textContent=fmtT(new Date(),false)+' ET'; }
 setInterval(tick,5000); tick();
 
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&','<':'<','>':'>','"':'"'}[c];});}
 function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
 function money(x){if(x==null)return '?';return '$'+(Math.abs(x-Math.round(x))<0.005?Math.round(x):x.toFixed(2));}
 function sgn(n){var a=Math.abs(n);var t=(a%1===0)?String(a):a.toFixed(1);return (n>0?'+':(n<0?'\u2212':''))+t;}
@@ -100,20 +100,54 @@ function odds(o){var n=parseInt(o,10);if(isNaN(n))return '';return n>0?'+'+n:'\u
 
 var ALIAS={ulm:['ulmonroe'],umass:['massachusetts'],uconn:['connecticut'],fiu:['floridainternational'],
   utsa:['texassanantonio'],unlv:['unlv'],ucf:['ucf'],uab:['uab'],miamioh:['miamioh','miamiohio'],
-  appstate:['appalachianstate'],sanjosestate:['sanjosest','sanjosestate'],hawaii:['hawaii'],chicagostate:['chicagost','chicagostate']};
+  appstate:['appalachianstate'],sanjosestate:['sanjosest','sanjosestate'],hawaii:['hawaii'],chicagostate:['chicagost','chicagostate'],
+  nichollsstate:['nicholls'],nicholls:['nichollsstate'],
+  csbakersfield:['calstatebakersfield','csubakersfield','csub'],
+  calstatebakersfield:['csbakersfield','csubakersfield','csub']};
 function candNames(t){
   var a=[t.location,t.shortDisplayName,t.displayName,t.name,t.abbreviation,t.nickname];
   var out=[];for(var i=0;i<a.length;i++){if(a[i])out.push(norm(a[i]));}
   return out;
 }
-function teamIs(comp,name){
-  var n=norm(name); if(!n)return false;
-  var c=candNames(comp.team), al=ALIAS[n]||[];
-  for(var i=0;i<c.length;i++){
-    if(c[i]===n)return true;
-    for(var j=0;j<al.length;j++)if(c[i]===al[j])return true;
+function variants(s){
+  var n=norm(s); if(!n)return {};
+  var set={};
+  function add(x){ if(x&&x.length>=2)set[x]=1; }
+  function stamp(x){
+    add(x);
+    if(/state$/.test(x)&&x.length>7)add(x.replace(/state$/,'st'));
+    if(/st$/.test(x)&&!/state$/.test(x)&&x.length>4)add(x.replace(/st$/,'state'));
+    var m=x.match(/^(calstate|calst|csu|cs)(?=[a-z])/);
+    if(m){
+      var rest=x.slice(m[1].length);
+      if(rest.length>=4){ add('calstate'+rest);add('calst'+rest);add('csu'+rest);add('cs'+rest); }
+    }
+    if(/^(uc|ut)[a-z]{4,}$/.test(x))add(x.slice(2));
   }
+  stamp(n);
+  var al=ALIAS[n]||[],i;
+  for(i=0;i<al.length;i++)stamp(al[i]);
+  return set;
+}
+function namesMatch(a,b){
+  var A=variants(a),B=variants(b),k;
+  for(k in A)if(B[k])return true;
   return false;
+}
+function teamIs(comp,name){
+  if(!norm(name))return false;
+  var c=candNames(comp.team),i;
+  for(i=0;i<c.length;i++)if(namesMatch(c[i],name))return true;
+  return false;
+}
+function sameClub(a,b){
+  if(namesMatch(a,b))return true;
+  var x=norm(a),y=norm(b);
+  if(x.length<4||y.length<4)return false;
+  var short=x.length<=y.length?x:y, long=x.length<=y.length?y:x;
+  if(long.indexOf(short)!==0)return false;
+  var rest=long.slice(short.length);
+  return rest==='state'||rest==='st'||rest==='university'||rest==='univ'||rest==='college';
 }
 function findGame(t){
   var evs=events[t.sport]||[];
@@ -135,6 +169,7 @@ function info(t){
   for(i=0;i<cs.length;i++){if(cs[i].homeAway==='away')A=cs[i];else H=cs[i];}
   r.away=A.team.shortDisplayName||A.team.displayName; r.home=H.team.shortDisplayName||H.team.displayName;
   var st=g.status||{}, ty=st.type||{}; r.state=ty.state||'pre';
+  if(ty.completed)r.state='post';
   if(r.state!=='pre'){r.sa=parseInt(A.score,10)||0; r.sh=parseInt(H.score,10)||0;}
   var kd=new Date(g.date); r.ko=kd.getTime();
   var kt=fmtT(kd,false)+' ET'; if(etDay(kd)!==etDay(new Date()))kt=etWd(kd)+' '+kt; r.kick=kt;
@@ -151,7 +186,11 @@ function info(t){
   var mySide=null,opp=null;
   if(t.market==='spread'||t.market==='ml'){
     var isA=teamIs(A,t.side), isH=teamIs(H,t.side);
-    if(!isA&&!isH){r.main='LIVE';r.cls='none';r.sub='';return r;}
+    if(!isA&&!isH){
+      if(sameClub(t.side,t.away)&&teamIs(A,t.away))isA=true;
+      else if(sameClub(t.side,t.home)&&teamIs(H,t.home))isH=true;
+    }
+    if(!isA&&!isH){r.main=(r.state==='post')?'FINAL':'LIVE';r.cls='none';r.sub='';return r;}
     mySide=isA?'a':'h'; r.sel=mySide;
     var me=isA?r.sa:r.sh, op=isA?r.sh:r.sa;
     diff=me-op+(t.market==='spread'?t.line:0);
