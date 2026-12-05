@@ -113,7 +113,30 @@ var ALIAS={ulm:['ulmonroe'],ulmonroe:['ulm'],umass:['massachusetts'],uconn:['con
   iuindianapolis:['iupui','iuindy','iuindianapolisjaguars','iuindyjaguars'],
   iuindy:['iupui','iuindianapolis','iuindianapolisjaguars'],
   umkc:['kansascity','kc','kansascityroos'],
-  kansascity:['umkc','kansascityroos']};
+  kansascity:['umkc','kansascityroos'],
+  // Northwestern State (ESPN short "N'Western St", abbr NWST) must never alias to Northwestern.
+  northwesternstate:['nwesternst','nwst','nwstate','northwesternst'],
+  nwesternst:['northwesternstate','nwst','nwstate','northwesternst'],
+  nwst:['northwesternstate','nwesternst','nwstate','northwesternst'],
+  // UC Santa Barbara / UCSB / Santa Barbara
+  ucsantabarbara:['ucsb','santabarbara'],
+  santabarbara:['ucsantabarbara','ucsb'],
+  ucsb:['ucsantabarbara','santabarbara'],
+  // UC Irvine / UCI, UC San Diego / UCSD
+  ucirvine:['uci'],
+  uci:['ucirvine','irvine'],
+  ucsandiego:['ucsd'],
+  ucsd:['ucsandiego','sandiego'],
+  // Bethune-Cookman (ESPN short "Bethune", abbr BCU)
+  bethunecookman:['bethune','bcu'],
+  bethune:['bethunecookman'],
+  bcu:['bethunecookman','bethune'],
+  // Saint Joseph's / St. Joseph's / St. Joe's
+  saintjosephs:['stjosephs','stjoes','saintjoes'],
+  stjosephs:['saintjosephs','stjoes','saintjoes'],
+  stjoes:['saintjosephs','stjosephs','saintjoes'],
+  floridagulfcoast:['fgcu'],
+  fgcu:['floridagulfcoast']};
 function candNames(t){
   var a=[t.location,t.shortDisplayName,t.displayName,t.name,t.abbreviation,t.nickname];
   var out=[];for(var i=0;i<a.length;i++){if(a[i])out.push(norm(a[i]));}
@@ -140,6 +163,10 @@ function variants(s){
     // Indianapolis is often shortened to Indy (IU Indy, IU Indianapolis).
     if(/indy$/.test(x)&&!/indianapolis$/.test(x)&&x.length>4)add(x.replace(/indy$/,'indianapolis'));
     if(/indianapolis$/.test(x))add(x.replace(/indianapolis$/,'indy'));
+    // Saint Joseph's / St. Joseph's, Saint Mary's / St. Mary's, etc.
+    // Do not flip "State", "Stetson", "Stanford", "Stony", "Stephen".
+    if(/^saint/.test(x)&&x.length>7)add(x.replace(/^saint/,'st'));
+    if(/^st/.test(x)&&!/^saint/.test(x)&&!/^st(ate|ony|ephen|anford|etson)/.test(x)&&x.length>5)add(x.replace(/^st/,'saint'));
   }
   for(i=0;i<parts.length;i++){
     n=norm(parts[i]); if(!n||seen[n])continue; seen[n]=1;
