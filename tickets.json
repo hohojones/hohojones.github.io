@@ -1,5 +1,5 @@
 {
- "built_et": "Sat Dec 5 3:36 PM ET",
+ "built_et": "Sat Dec 5 3:37 PM ET",
  "tickets": [
   {
    "sport": "nfl",
@@ -420,6 +420,24 @@
    "kickoff_iso": "2026-12-05T17:00:00-05:00",
    "kickoff_label": "Sat 5:00 PM",
    "id": 22
+  },
+  {
+   "sport": "cbb",
+   "away": "Miami (OH)",
+   "home": "Buffalo",
+   "market": "spread",
+   "side": "Buffalo",
+   "line": 6.5,
+   "pick": "Buffalo +6.5",
+   "tags": [],
+   "book": "FanDuel",
+   "odds": "-110",
+   "stake": 2.0,
+   "to_pay": 3.82,
+   "date": "20261205",
+   "kickoff_iso": "2026-12-05T17:00:00-05:00",
+   "kickoff_label": "Sat 5:00 PM",
+   "id": 23
   }
  ]
 }
