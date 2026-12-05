@@ -1,5 +1,5 @@
 {
- "built_et": "Sat Dec 5 3:37 PM ET",
+ "built_et": "Sat Dec 5 3:38 PM ET",
  "tickets": [
   {
    "sport": "nfl",
@@ -438,6 +438,24 @@
    "kickoff_iso": "2026-12-05T17:00:00-05:00",
    "kickoff_label": "Sat 5:00 PM",
    "id": 23
+  },
+  {
+   "sport": "cbb",
+   "away": "Florida Gulf Coast",
+   "home": "Pepperdine",
+   "market": "spread",
+   "side": "Florida Gulf Coast",
+   "line": 9.5,
+   "pick": "Florida Gulf Coast +9.5",
+   "tags": [],
+   "book": "FanDuel",
+   "odds": "-110",
+   "stake": 2.0,
+   "to_pay": 3.82,
+   "date": "20261205",
+   "kickoff_iso": "2026-12-05T20:00:00-05:00",
+   "kickoff_label": "Sat 8:00 PM",
+   "id": 24
   }
  ]
 }
