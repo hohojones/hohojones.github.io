@@ -30,6 +30,11 @@ header{display:flex;align-items:center;justify-content:space-between;height:5.2r
 .top{display:flex;align-items:center;white-space:nowrap;overflow:hidden}
 .pick{font-size:1.75rem;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .odds{font-size:1.15rem;color:#8798ac;margin-left:.7rem}
+.sport{font-size:.9rem;font-weight:800;letter-spacing:.08em;border-radius:.3rem;
+  padding:.12rem .5rem;margin-right:.65rem;white-space:nowrap;flex:none}
+.sport.cbb{background:#3b82f6;color:#fff}
+.sport.cfb{background:#f59e0b;color:#0a0e13}
+.sport.nfl{background:#22c55e;color:#0a0e13}
 .tag{font-size:.85rem;font-weight:700;letter-spacing:.05em;color:#0a0e13;background:#e0b341;border-radius:.3rem;
   padding:.1rem .45rem;margin-left:.7rem;white-space:nowrap}
 .game{font-size:1.35rem;color:#8798ac;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -212,9 +217,15 @@ function info(t){
   return r;
 }
 
+function sportLabel(s){
+  s=String(s||'').toLowerCase();
+  return s==='cbb'?'CBB':s==='nfl'?'NFL':'CFB';
+}
 function card(r){
   var t=r.t, h='';
   var tags=''; for(var i=0;i<(t.tags||[]).length;i++)tags+='<span class="tag">'+esc(t.tags[i])+'</span>';
+  var sl=sportLabel(t.sport);
+  var sport='<span class="sport '+esc(sl.toLowerCase())+'">'+esc(sl)+'</span>';
   var pick=t.pick;
   if(t.market==='total'){pick=(t.side==='over'?'Over ':'Under ')+t.line;}
   var gameL;
@@ -231,7 +242,7 @@ function card(r){
   if(r.totalTxt)meta+=esc(r.totalTxt)+' &middot; ';
   meta+=esc(t.book)+' &middot; stake <span class="amt">'+money(t.stake)+'</span> &middot; pays <span class="amt">'+money(t.to_pay)+'</span>';
   var sub=r.sub?'<div class="sub'+(r.subsm?' sm':'')+'">'+esc(r.sub)+'</div>':'';
-  return '<div class="card '+(r.cls==='pre'||r.cls==='none'?'':r.cls)+'"><div class="l"><div class="top"><span class="pick">'+esc(pick)+'</span><span class="odds">'+odds(t.odds)+'</span>'+tags+
+  return '<div class="card '+(r.cls==='pre'||r.cls==='none'?'':r.cls)+'"><div class="l"><div class="top">'+sport+'<span class="pick">'+esc(pick)+'</span><span class="odds">'+odds(t.odds)+'</span>'+tags+
     '</div><div class="game">'+gameL+'</div><div class="meta">'+meta+'</div></div><div class="badge"><div class="main">'+esc(r.main)+'</div>'+sub+'</div></div>';
 }
 
