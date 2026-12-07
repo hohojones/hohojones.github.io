@@ -1,5 +1,5 @@
 {
- "built_et": "Mon Dec 7 9:18 AM ET",
+ "built_et": "Mon Dec 7 9:19 AM ET",
  "tickets": [
   {
    "sport": "cbb",
@@ -18,6 +18,24 @@
    "kickoff_iso": "2026-12-07T19:00:00-05:00",
    "kickoff_label": "Mon 7:00 PM",
    "id": 0
+  },
+  {
+   "sport": "cbb",
+   "away": "Texas A&M-CC",
+   "home": "New Orleans",
+   "market": "spread",
+   "side": "New Orleans",
+   "line": 3.5,
+   "pick": "New Orleans +3.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-106",
+   "stake": 2.0,
+   "to_pay": 3.88,
+   "date": "20261207",
+   "kickoff_iso": "2026-12-07T19:30:00-05:00",
+   "kickoff_label": "Mon 7:30 PM",
+   "id": 1
   }
  ]
 }
