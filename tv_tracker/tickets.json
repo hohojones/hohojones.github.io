@@ -1,4 +1,23 @@
 {
- "built_et": "Sun Dec 6 9:18 PM ET",
- "tickets": []
+ "built_et": "Mon Dec 7 9:18 AM ET",
+ "tickets": [
+  {
+   "sport": "cbb",
+   "away": "Fairleigh Dickinson",
+   "home": "Fordham",
+   "market": "spread",
+   "side": "Fairleigh Dickinson",
+   "line": 16.5,
+   "pick": "Fairleigh Dickinson +16.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-115",
+   "stake": 2.0,
+   "to_pay": 3.73,
+   "date": "20261207",
+   "kickoff_iso": "2026-12-07T19:00:00-05:00",
+   "kickoff_label": "Mon 7:00 PM",
+   "id": 0
+  }
+ ]
 }
