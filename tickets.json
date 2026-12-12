@@ -1,5 +1,5 @@
 {
- "built_et": "Sat Dec 12 10:29 AM ET",
+ "built_et": "Sat Dec 12 3:23 PM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -368,6 +368,42 @@
    "kickoff_iso": "2026-12-12T23:59:00-05:00",
    "kickoff_label": "Sat 11:59 PM",
    "id": 19
+  },
+  {
+   "sport": "cbb",
+   "away": "Siena",
+   "home": "Albany",
+   "market": "spread",
+   "side": "Albany",
+   "line": 11.5,
+   "pick": "Albany +11.5",
+   "tags": [],
+   "book": "FanDuel",
+   "odds": "-120",
+   "stake": 2.0,
+   "to_pay": 3.67,
+   "date": "20261212",
+   "kickoff_iso": "2026-12-12T19:00:00-05:00",
+   "kickoff_label": "Sat 7:00 PM",
+   "id": 20
+  },
+  {
+   "sport": "cbb",
+   "away": "Canisius",
+   "home": "Duquesne",
+   "market": "spread",
+   "side": "Canisius",
+   "line": 22.5,
+   "pick": "Canisius +22.5",
+   "tags": [],
+   "book": "FanDuel",
+   "odds": "-110",
+   "stake": 2.0,
+   "to_pay": 3.82,
+   "date": "20261212",
+   "kickoff_iso": "2026-12-12T19:30:00-05:00",
+   "kickoff_label": "Sat 7:30 PM",
+   "id": 21
   }
  ]
 }
