@@ -1,5 +1,5 @@
 {
- "built_et": "Sun Dec 13 10:04 PM ET",
+ "built_et": "Mon Dec 14 10:21 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -108,6 +108,24 @@
    "kickoff_iso": "2026-12-31T14:00:00-05:00",
    "kickoff_label": "Thu 2:00 PM",
    "id": 5
+  },
+  {
+   "sport": "cbb",
+   "away": "Northwestern St",
+   "home": "UT Martin",
+   "market": "spread",
+   "side": "Northwestern State",
+   "line": 9.5,
+   "pick": "Northwestern State +9.5",
+   "tags": [],
+   "book": "bet365",
+   "odds": "-120",
+   "stake": 2.0,
+   "to_pay": 3.66,
+   "date": "20261214",
+   "kickoff_iso": "2026-12-14T19:00:00-05:00",
+   "kickoff_label": "Mon 7:00 PM",
+   "id": 6
   }
  ]
 }
