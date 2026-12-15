@@ -1,5 +1,5 @@
 {
- "built_et": "Tue Dec 15 9:14 AM ET",
+ "built_et": "Tue Dec 15 10:37 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -108,6 +108,78 @@
    "kickoff_iso": "2026-12-31T14:00:00-05:00",
    "kickoff_label": "Thu 2:00 PM",
    "id": 5
+  },
+  {
+   "sport": "cfb",
+   "away": "Cincinnati",
+   "home": "Alabama",
+   "market": "spread",
+   "side": "Alabama",
+   "line": -13.5,
+   "pick": "Alabama -13.5",
+   "tags": [],
+   "book": "FanDuel",
+   "odds": "-120",
+   "stake": 2.0,
+   "to_pay": 3.67,
+   "date": "20261218",
+   "kickoff_iso": "2026-12-18T14:30:00-05:00",
+   "kickoff_label": "Fri 2:30 PM",
+   "id": 6
+  },
+  {
+   "sport": "cfb",
+   "away": "San Diego State",
+   "home": "UNLV",
+   "market": "spread",
+   "side": "San Diego State",
+   "line": 2.5,
+   "pick": "San Diego State +2.5",
+   "tags": [],
+   "book": "FanDuel",
+   "odds": "-110",
+   "stake": 2.0,
+   "to_pay": 3.82,
+   "date": "20261224",
+   "kickoff_iso": "2026-12-24T19:00:00-05:00",
+   "kickoff_label": "Thu 7:00 PM",
+   "id": 7
+  },
+  {
+   "sport": "cfb",
+   "away": "Duke",
+   "home": "Arizona",
+   "market": "spread",
+   "side": "Arizona",
+   "line": -4.5,
+   "pick": "Arizona -4.5",
+   "tags": [],
+   "book": "BetMGM",
+   "odds": "-108",
+   "stake": 2.0,
+   "to_pay": 3.85,
+   "date": "20261228",
+   "kickoff_iso": "2026-12-28T17:00:00-05:00",
+   "kickoff_label": "Mon 5:00 PM",
+   "id": 8
+  },
+  {
+   "sport": "cfb",
+   "away": "Oklahoma",
+   "home": "Wisconsin",
+   "market": "spread",
+   "side": "Wisconsin",
+   "line": 4.0,
+   "pick": "Wisconsin +4",
+   "tags": [],
+   "book": "BetMGM",
+   "odds": "-108",
+   "stake": 2.0,
+   "to_pay": 3.85,
+   "date": "20260102",
+   "kickoff_iso": "2026-01-02T12:00:00-05:00",
+   "kickoff_label": "Fri 12:00 PM",
+   "id": 9
   }
  ]
 }
