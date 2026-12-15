@@ -1,5 +1,5 @@
 {
- "built_et": "Mon Dec 14 4:41 PM ET",
+ "built_et": "Tue Dec 15 9:14 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -108,60 +108,6 @@
    "kickoff_iso": "2026-12-31T14:00:00-05:00",
    "kickoff_label": "Thu 2:00 PM",
    "id": 5
-  },
-  {
-   "sport": "cbb",
-   "away": "Northwestern St",
-   "home": "UT Martin",
-   "market": "spread",
-   "side": "Northwestern State",
-   "line": 9.5,
-   "pick": "Northwestern State +9.5",
-   "tags": [],
-   "book": "bet365",
-   "odds": "-120",
-   "stake": 2.0,
-   "to_pay": 3.66,
-   "date": "20261214",
-   "kickoff_iso": "2026-12-14T19:00:00-05:00",
-   "kickoff_label": "Mon 7:00 PM",
-   "id": 6
-  },
-  {
-   "sport": "cbb",
-   "away": "Towson",
-   "home": "Howard",
-   "market": "spread",
-   "side": "Howard",
-   "line": 1.5,
-   "pick": "Howard +1.5",
-   "tags": [],
-   "book": "DraftKings",
-   "odds": "-117",
-   "stake": 2.0,
-   "to_pay": 3.7,
-   "date": "20261214",
-   "kickoff_iso": "2026-12-14T19:00:00-05:00",
-   "kickoff_label": "Mon 7:00 PM",
-   "id": 7
-  },
-  {
-   "sport": "cbb",
-   "away": "Arizona St",
-   "home": "Oregon St",
-   "market": "spread",
-   "side": "Oregon State",
-   "line": 1.5,
-   "pick": "Oregon State +1.5",
-   "tags": [],
-   "book": "BetMGM",
-   "odds": "-125",
-   "stake": 2.0,
-   "to_pay": 3.6,
-   "date": "20261214",
-   "kickoff_iso": "2026-12-14T22:00:00-05:00",
-   "kickoff_label": "Mon 10:00 PM",
-   "id": 8
   }
  ]
 }
