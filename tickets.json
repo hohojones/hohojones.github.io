@@ -1,5 +1,5 @@
 {
- "built_et": "Thu Dec 17 6:00 AM ET",
+ "built_et": "Thu Dec 17 6:11 PM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -198,6 +198,24 @@
    "kickoff_iso": "2026-12-18T20:00:00-05:00",
    "kickoff_label": "Fri 8:00 PM",
    "id": 10
+  },
+  {
+   "sport": "cbb",
+   "away": "Green Bay",
+   "home": "North Dakota",
+   "market": "spread",
+   "side": "North Dakota",
+   "line": 1.5,
+   "pick": "North Dakota +1.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-120",
+   "stake": 2.0,
+   "to_pay": 3.66,
+   "date": "20261217",
+   "kickoff_iso": "2026-12-17T20:00:00-05:00",
+   "kickoff_label": "Thu 8:00 PM",
+   "id": 11
   }
  ]
 }
