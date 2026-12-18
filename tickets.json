@@ -1,5 +1,5 @@
 {
- "built_et": "Thu Dec 17 6:11 PM ET",
+ "built_et": "Fri Dec 18 10:01 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -201,21 +201,41 @@
   },
   {
    "sport": "cbb",
-   "away": "Green Bay",
-   "home": "North Dakota",
-   "market": "spread",
-   "side": "North Dakota",
-   "line": 1.5,
-   "pick": "North Dakota +1.5",
-   "tags": [],
-   "book": "DraftKings",
-   "odds": "-120",
-   "stake": 2.0,
-   "to_pay": 3.66,
-   "date": "20261217",
-   "kickoff_iso": "2026-12-17T20:00:00-05:00",
-   "kickoff_label": "Thu 8:00 PM",
+   "away": "Northern Iowa",
+   "home": "Southern Illinois",
+   "market": "ml",
+   "side": "Northern Iowa",
+   "line": 0.0,
+   "pick": "Northern Iowa ML",
+   "tags": [
+    "BONUS BET"
+   ],
+   "book": "FanDuel",
+   "odds": "+275",
+   "stake": 25.0,
+   "to_pay": 68.75,
+   "date": "20261218",
+   "kickoff_iso": "2026-12-18T20:00:00-05:00",
+   "kickoff_label": "Fri 8:00 PM",
    "id": 11
+  },
+  {
+   "sport": "cfb",
+   "away": "Ohio",
+   "home": "North Dakota State",
+   "market": "spread",
+   "side": "Ohio",
+   "line": 10.5,
+   "pick": "Ohio +10.5",
+   "tags": [],
+   "book": "BetMGM",
+   "odds": "-112",
+   "stake": 2.0,
+   "to_pay": 3.79,
+   "date": "20260102",
+   "kickoff_iso": "2026-01-02T16:30:00-05:00",
+   "kickoff_label": "Fri 4:30 PM",
+   "id": 12
   }
  ]
 }
