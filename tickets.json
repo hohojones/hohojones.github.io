@@ -1,5 +1,5 @@
 {
- "built_et": "Sat Dec 19 8:15 AM ET",
+ "built_et": "Sat Dec 19 9:45 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -382,6 +382,24 @@
    "kickoff_iso": "2026-12-19T17:30:00-05:00",
    "kickoff_label": "Sat 5:30 PM",
    "id": 20
+  },
+  {
+   "sport": "cfb",
+   "away": "Boise State",
+   "home": "Texas",
+   "market": "spread",
+   "side": "Boise State",
+   "line": 17.5,
+   "pick": "Boise State +17.5",
+   "tags": [],
+   "book": "bet365",
+   "odds": "-109",
+   "stake": 2.0,
+   "to_pay": 3.83,
+   "date": "20261219",
+   "kickoff_iso": "2026-12-19T15:30:00-05:00",
+   "kickoff_label": "Sat 3:30 PM",
+   "id": 21
   }
  ]
 }
