@@ -1,5 +1,5 @@
 {
- "built_et": "Fri Dec 18 3:38 PM ET",
+ "built_et": "Sat Dec 19 7:54 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -111,24 +111,6 @@
   },
   {
    "sport": "cfb",
-   "away": "Cincinnati",
-   "home": "Alabama",
-   "market": "spread",
-   "side": "Alabama",
-   "line": -13.5,
-   "pick": "Alabama -13.5",
-   "tags": [],
-   "book": "FanDuel",
-   "odds": "-120",
-   "stake": 2.0,
-   "to_pay": 3.67,
-   "date": "20261218",
-   "kickoff_iso": "2026-12-18T14:30:00-05:00",
-   "kickoff_label": "Fri 2:30 PM",
-   "id": 6
-  },
-  {
-   "sport": "cfb",
    "away": "San Diego State",
    "home": "UNLV",
    "market": "spread",
@@ -143,7 +125,7 @@
    "date": "20261224",
    "kickoff_iso": "2026-12-24T19:00:00-05:00",
    "kickoff_label": "Thu 7:00 PM",
-   "id": 7
+   "id": 6
   },
   {
    "sport": "cfb",
@@ -161,7 +143,7 @@
    "date": "20261228",
    "kickoff_iso": "2026-12-28T17:00:00-05:00",
    "kickoff_label": "Mon 5:00 PM",
-   "id": 8
+   "id": 7
   },
   {
    "sport": "cfb",
@@ -179,45 +161,7 @@
    "date": "20260102",
    "kickoff_iso": "2026-01-02T12:00:00-05:00",
    "kickoff_label": "Fri 12:00 PM",
-   "id": 9
-  },
-  {
-   "sport": "cfb",
-   "away": "Indiana",
-   "home": "BYU",
-   "market": "spread",
-   "side": "BYU",
-   "line": 1.5,
-   "pick": "BYU +1.5",
-   "tags": [],
-   "book": "FanDuel",
-   "odds": "-116",
-   "stake": 2.0,
-   "to_pay": 3.72,
-   "date": "20261218",
-   "kickoff_iso": "2026-12-18T20:00:00-05:00",
-   "kickoff_label": "Fri 8:00 PM",
-   "id": 10
-  },
-  {
-   "sport": "cbb",
-   "away": "Northern Iowa",
-   "home": "Southern Illinois",
-   "market": "ml",
-   "side": "Northern Iowa",
-   "line": 0.0,
-   "pick": "Northern Iowa ML",
-   "tags": [
-    "BONUS BET"
-   ],
-   "book": "FanDuel",
-   "odds": "+275",
-   "stake": 25.0,
-   "to_pay": 68.75,
-   "date": "20261218",
-   "kickoff_iso": "2026-12-18T20:00:00-05:00",
-   "kickoff_label": "Fri 8:00 PM",
-   "id": 11
+   "id": 8
   },
   {
    "sport": "cfb",
@@ -235,115 +179,7 @@
    "date": "20260102",
    "kickoff_iso": "2026-01-02T16:30:00-05:00",
    "kickoff_label": "Fri 4:30 PM",
-   "id": 12
-  },
-  {
-   "sport": "cbb",
-   "away": "SIU-Edwardsville",
-   "home": "Valparaiso",
-   "market": "spread",
-   "side": "SIU-Edwardsville",
-   "line": 12.5,
-   "pick": "SIU-Edwardsville +12.5",
-   "tags": [],
-   "book": "FanDuel",
-   "odds": "-110",
-   "stake": 2.0,
-   "to_pay": 3.82,
-   "date": "20261218",
-   "kickoff_iso": "2026-12-18T19:00:00-05:00",
-   "kickoff_label": "Fri 7:00 PM",
-   "id": 13
-  },
-  {
-   "sport": "cbb",
-   "away": "South Dakota State",
-   "home": "Eastern Kentucky",
-   "market": "spread",
-   "side": "Eastern Kentucky",
-   "line": 3.5,
-   "pick": "Eastern Kentucky +3.5",
-   "tags": [],
-   "book": "FanDuel",
-   "odds": "-110",
-   "stake": 2.0,
-   "to_pay": 3.82,
-   "date": "20261218",
-   "kickoff_iso": "2026-12-18T19:00:00-05:00",
-   "kickoff_label": "Fri 7:00 PM",
-   "id": 14
-  },
-  {
-   "sport": "cbb",
-   "away": "New Haven",
-   "home": "Stony Brook",
-   "market": "spread",
-   "side": "New Haven",
-   "line": 15.5,
-   "pick": "New Haven +15.5",
-   "tags": [],
-   "book": "DraftKings",
-   "odds": "-109",
-   "stake": 2.0,
-   "to_pay": 3.83,
-   "date": "20261218",
-   "kickoff_iso": "2026-12-18T18:30:00-05:00",
-   "kickoff_label": "Fri 6:30 PM",
-   "id": 15
-  },
-  {
-   "sport": "cbb",
-   "away": "Mississippi Valley State",
-   "home": "Tulane",
-   "market": "spread",
-   "side": "Tulane",
-   "line": -12.5,
-   "pick": "Tulane -12.5",
-   "tags": [],
-   "book": "DraftKings",
-   "odds": "-112",
-   "stake": 2.0,
-   "to_pay": 3.78,
-   "date": "20261218",
-   "kickoff_iso": "2026-12-18T19:30:00-05:00",
-   "kickoff_label": "Fri 7:30 PM",
-   "id": 16
-  },
-  {
-   "sport": "cbb",
-   "away": "Pepperdine",
-   "home": "Montana",
-   "market": "spread",
-   "side": "Montana",
-   "line": 3.5,
-   "pick": "Montana +3.5",
-   "tags": [],
-   "book": "DraftKings",
-   "odds": "-114",
-   "stake": 2.0,
-   "to_pay": 3.75,
-   "date": "20261218",
-   "kickoff_iso": "2026-12-18T21:00:00-05:00",
-   "kickoff_label": "Fri 9:00 PM",
-   "id": 17
-  },
-  {
-   "sport": "cbb",
-   "away": "Southern",
-   "home": "Pacific",
-   "market": "spread",
-   "side": "Southern",
-   "line": 14.5,
-   "pick": "Southern +14.5",
-   "tags": [],
-   "book": "BetMGM",
-   "odds": "-110",
-   "stake": 2.0,
-   "to_pay": 3.82,
-   "date": "20261218",
-   "kickoff_iso": "2026-12-18T23:00:00-05:00",
-   "kickoff_label": "Fri 11:00 PM",
-   "id": 18
+   "id": 9
   }
  ]
 }
