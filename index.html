@@ -136,7 +136,9 @@ var ALIAS={ulm:['ulmonroe'],ulmonroe:['ulm'],umass:['massachusetts'],uconn:['con
   stjosephs:['saintjosephs','stjoes','saintjoes'],
   stjoes:['saintjosephs','stjosephs','saintjoes'],
   floridagulfcoast:['fgcu'],
-  fgcu:['floridagulfcoast']};
+  fgcu:['floridagulfcoast'],
+  miamiflorida:['miami','miamifl','miamihurricanes'],
+  miamifl:['miami','miamiflorida','miamihurricanes']};
 function candNames(t){
   var a=[t.location,t.shortDisplayName,t.displayName,t.name,t.abbreviation,t.nickname];
   var out=[];for(var i=0;i<a.length;i++){if(a[i])out.push(norm(a[i]));}
