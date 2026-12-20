@@ -140,7 +140,11 @@ var ALIAS={ulm:['ulmonroe'],ulmonroe:['ulm'],umass:['massachusetts'],uconn:['con
   miamiflorida:['miami','miamifl','miamihurricanes'],
   miamifl:['miami','miamiflorida','miamihurricanes'],
   neworleans:['lsuneworleans','lsunorleans','nola','uno'],
-  lsuneworleans:['neworleans','lsunorleans','nola','uno']};
+  lsuneworleans:['neworleans','lsunorleans','nola','uno'],
+  // Central Connecticut State (ticket) vs ESPN location "Central Connecticut", short "C Connecticut", abbr CCSU.
+  centralconnecticutstate:['centralconnecticut','cconnecticut','ccsu'],
+  centralconnecticut:['centralconnecticutstate','cconnecticut','ccsu'],
+  cconnecticut:['centralconnecticutstate','centralconnecticut','ccsu']};
 function candNames(t){
   var a=[t.location,t.shortDisplayName,t.displayName,t.name,t.abbreviation,t.nickname];
   var out=[];for(var i=0;i<a.length;i++){if(a[i])out.push(norm(a[i]));}
