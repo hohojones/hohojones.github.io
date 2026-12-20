@@ -1,5 +1,5 @@
 {
- "built_et": "Sun Dec 20 7:22 AM ET",
+ "built_et": "Sun Dec 20 7:26 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -140,9 +140,9 @@
    "odds": "-108",
    "stake": 2.0,
    "to_pay": 3.85,
-   "date": "20260102",
-   "kickoff_iso": "2026-01-02T12:00:00-05:00",
-   "kickoff_label": "Fri 12:00 PM",
+   "date": "20270102",
+   "kickoff_iso": "2027-01-02T12:00:00-05:00",
+   "kickoff_label": "Sat 12:00 PM",
    "id": 7
   },
   {
@@ -158,9 +158,9 @@
    "odds": "-112",
    "stake": 2.0,
    "to_pay": 3.79,
-   "date": "20260102",
-   "kickoff_iso": "2026-01-02T16:30:00-05:00",
-   "kickoff_label": "Fri 4:30 PM",
+   "date": "20270102",
+   "kickoff_iso": "2027-01-02T16:30:00-05:00",
+   "kickoff_label": "Sat 4:30 PM",
    "id": 8
   },
   {
