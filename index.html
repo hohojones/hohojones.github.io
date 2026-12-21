@@ -35,6 +35,7 @@ header{display:flex;align-items:center;justify-content:space-between;height:5.2r
 .sport.cbb{background:#3b82f6;color:#fff}
 .sport.cfb{background:#f59e0b;color:#0a0e13}
 .sport.nfl{background:#22c55e;color:#0a0e13}
+.sport.nba{background:#f97316;color:#0a0e13}
 .tag{font-size:.85rem;font-weight:700;letter-spacing:.05em;color:#0a0e13;background:#e0b341;border-radius:.3rem;
   padding:.1rem .45rem;margin-left:.7rem;white-space:nowrap}
 .game{font-size:1.35rem;color:#8798ac;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -269,7 +270,7 @@ function info(t){
 
 function sportLabel(s){
   s=String(s||'').toLowerCase();
-  return s==='cbb'?'CBB':s==='nfl'?'NFL':'CFB';
+  return s==='cbb'?'CBB':s==='nfl'?'NFL':s==='nba'?'NBA':'CFB';
 }
 function card(r){
   var t=r.t, h='';
@@ -334,13 +335,14 @@ function scoreUrl(sport, date){
   if(sport==='cfb') return ESPN_FOOT+'college-football/scoreboard?dates='+date+'&groups=80&limit=300';
   if(sport==='nfl') return ESPN_FOOT+'nfl/scoreboard?dates='+date+'&limit=100';
   if(sport==='cbb') return ESPN_CBB+'?dates='+date+'&groups=50&limit=400';
+  if(sport==='nba') return 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+date+'&limit=100';
   return '';
 }
 function loadScores(done){
   var need={},k,i;
   for(i=0;i<tickets.length;i++){var t=tickets[i]; if(t.date)need[t.sport+'|'+t.date]=1;}
   var keys=[];for(k in need)keys.push(k);
-  var pending=keys.length, fresh={cfb:[],nfl:[],cbb:[]}, got={cfb:false,nfl:false,cbb:false}, bad=false;
+  var pending=keys.length, fresh={cfb:[],nfl:[],cbb:[],nba:[]}, got={cfb:false,nfl:false,cbb:false,nba:false}, bad=false;
   if(!pending){done();return;}
   keys.forEach(function(key){
     var p=key.split('|'), url=scoreUrl(p[0], p[1]);
@@ -348,10 +350,10 @@ function loadScores(done){
     getJSON(url,function(err,j){
       if(err||!j||!j.events)bad=true; else {got[p[0]]=true; fresh[p[0]]=(fresh[p[0]]||[]).concat(j.events);}
       if(--pending===0){
-        if(got.cfb||got.nfl||got.cbb){
-          events={cfb:got.cfb?fresh.cfb:(events.cfb||[]),nfl:got.nfl?fresh.nfl:(events.nfl||[]),cbb:got.cbb?fresh.cbb:(events.cbb||[])};
+        if(got.cfb||got.nfl||got.cbb||got.nba){
+          events={cfb:got.cfb?fresh.cfb:(events.cfb||[]),nfl:got.nfl?fresh.nfl:(events.nfl||[]),cbb:got.cbb?fresh.cbb:(events.cbb||[]),nba:got.nba?fresh.nba:(events.nba||[])};
         }
-        scoreErr=bad; if(!bad||got.cfb||got.nfl||got.cbb)lastOK=new Date();
+        scoreErr=bad; if(!bad||got.cfb||got.nfl||got.cbb||got.nba)lastOK=new Date();
         done();
       }
     });
