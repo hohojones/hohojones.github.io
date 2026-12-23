@@ -1,5 +1,5 @@
 {
- "built_et": "Tue Dec 22 11:45 PM ET",
+ "built_et": "Wed Dec 23 1:09 PM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -180,6 +180,60 @@
    "kickoff_iso": "2026-12-30T19:30:00-05:00",
    "kickoff_label": "Wed 7:30 PM",
    "id": 9
+  },
+  {
+   "sport": "cbb",
+   "away": "Ohio",
+   "home": "Robert Morris",
+   "market": "spread",
+   "side": "Robert Morris",
+   "line": 6.5,
+   "pick": "Robert Morris +6.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-110",
+   "stake": 2.0,
+   "to_pay": 3.81,
+   "date": "20261223",
+   "kickoff_iso": "2026-12-23T14:00:00-05:00",
+   "kickoff_label": "Wed 2:00 PM",
+   "id": 10
+  },
+  {
+   "sport": "cbb",
+   "away": "NJIT",
+   "home": "Wagner",
+   "market": "spread",
+   "side": "Wagner",
+   "line": -2.5,
+   "pick": "Wagner -2.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-120",
+   "stake": 2.0,
+   "to_pay": 3.66,
+   "date": "20261223",
+   "kickoff_iso": "2026-12-23T13:00:00-05:00",
+   "kickoff_label": "Wed 1:00 PM",
+   "id": 11
+  },
+  {
+   "sport": "cbb",
+   "away": "SE Louisiana",
+   "home": "Dayton",
+   "market": "spread",
+   "side": "SE Louisiana",
+   "line": 17.5,
+   "pick": "SE Louisiana +17.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-117",
+   "stake": 2.0,
+   "to_pay": 3.7,
+   "date": "20261223",
+   "kickoff_iso": "2026-12-23T19:00:00-05:00",
+   "kickoff_label": "Wed 7:00 PM",
+   "id": 12
   }
  ]
 }
