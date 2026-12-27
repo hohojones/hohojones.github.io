@@ -1,5 +1,5 @@
 {
- "built_et": "Sun Dec 27 7:08 AM ET",
+ "built_et": "Sun Dec 27 8:48 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -144,6 +144,24 @@
    "kickoff_iso": "2026-12-30T19:30:00-05:00",
    "kickoff_label": "Wed 7:30 PM",
    "id": 7
+  },
+  {
+   "sport": "cbb",
+   "away": "Charleston Southern",
+   "home": "Old Dominion",
+   "market": "spread",
+   "side": "Charleston Southern",
+   "line": 13.5,
+   "pick": "Charleston Southern +13.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-114",
+   "stake": 2.0,
+   "to_pay": 3.75,
+   "date": "20261228",
+   "kickoff_iso": "2026-12-28T17:00:00-05:00",
+   "kickoff_label": "Mon 5:00 PM",
+   "id": 8
   }
  ]
 }
