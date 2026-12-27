@@ -1,24 +1,6 @@
 {
- "built_et": "Thu Dec 24 7:01 AM ET",
+ "built_et": "Sun Dec 27 7:08 AM ET",
  "tickets": [
-  {
-   "sport": "cfb",
-   "away": "Virginia",
-   "home": "Northwestern",
-   "market": "spread",
-   "side": "Virginia",
-   "line": 1.5,
-   "pick": "Virginia +1.5",
-   "tags": [],
-   "book": "DraftKings",
-   "odds": "-112",
-   "stake": 2.0,
-   "to_pay": 3.78,
-   "date": "20261226",
-   "kickoff_iso": "2026-12-26T12:00:00-05:00",
-   "kickoff_label": "Sat 12:00 PM",
-   "id": 0
-  },
   {
    "sport": "cfb",
    "away": "East Carolina",
@@ -35,7 +17,7 @@
    "date": "20261229",
    "kickoff_iso": "2026-12-29T14:00:00-05:00",
    "kickoff_label": "Tue 2:00 PM",
-   "id": 1
+   "id": 0
   },
   {
    "sport": "cfb",
@@ -53,7 +35,7 @@
    "date": "20261230",
    "kickoff_iso": "2026-12-30T15:00:00-05:00",
    "kickoff_label": "Wed 3:00 PM",
-   "id": 2
+   "id": 1
   },
   {
    "sport": "cfb",
@@ -71,7 +53,7 @@
    "date": "20261231",
    "kickoff_iso": "2026-12-31T12:00:00-05:00",
    "kickoff_label": "Thu 12:00 PM",
-   "id": 3
+   "id": 2
   },
   {
    "sport": "cfb",
@@ -89,25 +71,7 @@
    "date": "20261231",
    "kickoff_iso": "2026-12-31T14:00:00-05:00",
    "kickoff_label": "Thu 2:00 PM",
-   "id": 4
-  },
-  {
-   "sport": "cfb",
-   "away": "San Diego State",
-   "home": "UNLV",
-   "market": "spread",
-   "side": "San Diego State",
-   "line": 2.5,
-   "pick": "San Diego State +2.5",
-   "tags": [],
-   "book": "FanDuel",
-   "odds": "-110",
-   "stake": 2.0,
-   "to_pay": 3.82,
-   "date": "20261224",
-   "kickoff_iso": "2026-12-24T19:00:00-05:00",
-   "kickoff_label": "Thu 7:00 PM",
-   "id": 5
+   "id": 3
   },
   {
    "sport": "cfb",
@@ -125,7 +89,7 @@
    "date": "20261228",
    "kickoff_iso": "2026-12-28T17:00:00-05:00",
    "kickoff_label": "Mon 5:00 PM",
-   "id": 6
+   "id": 4
   },
   {
    "sport": "cfb",
@@ -143,7 +107,7 @@
    "date": "20270102",
    "kickoff_iso": "2027-01-02T12:00:00-05:00",
    "kickoff_label": "Sat 12:00 PM",
-   "id": 7
+   "id": 5
   },
   {
    "sport": "cfb",
@@ -161,7 +125,7 @@
    "date": "20270102",
    "kickoff_iso": "2027-01-02T16:30:00-05:00",
    "kickoff_label": "Sat 4:30 PM",
-   "id": 8
+   "id": 6
   },
   {
    "sport": "cfb",
@@ -179,7 +143,7 @@
    "date": "20261230",
    "kickoff_iso": "2026-12-30T19:30:00-05:00",
    "kickoff_label": "Wed 7:30 PM",
-   "id": 9
+   "id": 7
   }
  ]
 }
