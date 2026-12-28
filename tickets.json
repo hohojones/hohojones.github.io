@@ -1,5 +1,5 @@
 {
- "built_et": "Sun Dec 27 8:48 AM ET",
+ "built_et": "Mon Dec 28 9:16 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -162,6 +162,24 @@
    "kickoff_iso": "2026-12-28T17:00:00-05:00",
    "kickoff_label": "Mon 5:00 PM",
    "id": 8
+  },
+  {
+   "sport": "cbb",
+   "away": "Stetson",
+   "home": "Central Arkansas",
+   "market": "spread",
+   "side": "Stetson",
+   "line": 14.5,
+   "pick": "Stetson +14.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-112",
+   "stake": 2.0,
+   "to_pay": 3.79,
+   "date": "20261228",
+   "kickoff_iso": "2026-12-28T19:30:00-05:00",
+   "kickoff_label": "Mon 7:30 PM",
+   "id": 9
   }
  ]
 }
