@@ -1,5 +1,5 @@
 {
- "built_et": "Wed Dec 30 10:08 AM ET",
+ "built_et": "Wed Dec 30 10:11 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -216,6 +216,24 @@
    "kickoff_iso": "2026-12-30T13:00:00-05:00",
    "kickoff_label": "Wed 1:00 PM",
    "id": 11
+  },
+  {
+   "sport": "cbb",
+   "away": "VCU",
+   "home": "St. Bonaventure",
+   "market": "spread",
+   "side": "St. Bonaventure",
+   "line": 6.5,
+   "pick": "St. Bonaventure +6.5",
+   "tags": [],
+   "book": "FanDuel",
+   "odds": "-114",
+   "stake": 2.0,
+   "to_pay": 3.75,
+   "date": "20261230",
+   "kickoff_iso": "2026-12-30T20:00:00-05:00",
+   "kickoff_label": "Wed 8:00 PM",
+   "id": 12
   }
  ]
 }
