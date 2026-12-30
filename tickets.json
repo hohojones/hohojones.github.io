@@ -1,5 +1,5 @@
 {
- "built_et": "Wed Dec 30 3:39 AM ET",
+ "built_et": "Wed Dec 30 10:05 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -108,6 +108,42 @@
    "kickoff_iso": "2026-12-30T19:30:00-05:00",
    "kickoff_label": "Wed 7:30 PM",
    "id": 5
+  },
+  {
+   "sport": "cbb",
+   "away": "Rhode Island",
+   "home": "Saint Joseph's",
+   "market": "spread",
+   "side": "Rhode Island",
+   "line": 7.0,
+   "pick": "Rhode Island +7",
+   "tags": [],
+   "book": "Fanatics",
+   "odds": "-110",
+   "stake": 2.0,
+   "to_pay": 3.82,
+   "date": "20261230",
+   "kickoff_iso": "2026-12-30T19:00:00-05:00",
+   "kickoff_label": "Wed 7:00 PM",
+   "id": 6
+  },
+  {
+   "sport": "cbb",
+   "away": "East Carolina",
+   "home": "Memphis",
+   "market": "spread",
+   "side": "East Carolina",
+   "line": 18.0,
+   "pick": "East Carolina +18",
+   "tags": [],
+   "book": "Fanatics",
+   "odds": "-110",
+   "stake": 2.0,
+   "to_pay": 3.82,
+   "date": "20261230",
+   "kickoff_iso": "2026-12-30T21:30:00-05:00",
+   "kickoff_label": "Wed 9:30 PM",
+   "id": 7
   }
  ]
 }
