@@ -1,5 +1,5 @@
 {
- "built_et": "Wed Dec 30 10:05 AM ET",
+ "built_et": "Wed Dec 30 10:08 AM ET",
  "tickets": [
   {
    "sport": "cfb",
@@ -144,6 +144,78 @@
    "kickoff_iso": "2026-12-30T21:30:00-05:00",
    "kickoff_label": "Wed 9:30 PM",
    "id": 7
+  },
+  {
+   "sport": "cbb",
+   "away": "South Florida",
+   "home": "Tulsa",
+   "market": "spread",
+   "side": "Tulsa",
+   "line": -3.5,
+   "pick": "Tulsa -3.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-114",
+   "stake": 2.0,
+   "to_pay": 3.75,
+   "date": "20261230",
+   "kickoff_iso": "2026-12-30T20:00:00-05:00",
+   "kickoff_label": "Wed 8:00 PM",
+   "id": 8
+  },
+  {
+   "sport": "cbb",
+   "away": "Northern Illinois",
+   "home": "Youngstown State",
+   "market": "spread",
+   "side": "Youngstown State",
+   "line": 1.5,
+   "pick": "Youngstown State +1.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-110",
+   "stake": 2.0,
+   "to_pay": 3.81,
+   "date": "20261230",
+   "kickoff_iso": "2026-12-30T18:00:00-05:00",
+   "kickoff_label": "Wed 6:00 PM",
+   "id": 9
+  },
+  {
+   "sport": "cbb",
+   "away": "Lafayette",
+   "home": "Navy",
+   "market": "spread",
+   "side": "Navy",
+   "line": 1.5,
+   "pick": "Navy +1.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-113",
+   "stake": 2.0,
+   "to_pay": 3.76,
+   "date": "20261230",
+   "kickoff_iso": "2026-12-30T16:00:00-05:00",
+   "kickoff_label": "Wed 4:00 PM",
+   "id": 10
+  },
+  {
+   "sport": "cbb",
+   "away": "Chattanooga",
+   "home": "Western Carolina",
+   "market": "spread",
+   "side": "Western Carolina",
+   "line": -2.5,
+   "pick": "Western Carolina -2.5",
+   "tags": [],
+   "book": "DraftKings",
+   "odds": "-113",
+   "stake": 2.0,
+   "to_pay": 3.76,
+   "date": "20261230",
+   "kickoff_iso": "2026-12-30T13:00:00-05:00",
+   "kickoff_label": "Wed 1:00 PM",
+   "id": 11
   }
  ]
 }
